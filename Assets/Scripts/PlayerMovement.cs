@@ -52,4 +52,13 @@ public class PlayerMovement : MonoBehaviour
     {
         rb.linearVelocityX = move * speed;
     }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Debug.Log("Player has collided with something");
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            Destroy(gameObject);
+        }
+
+    }
 }
