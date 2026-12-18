@@ -21,14 +21,15 @@ public class EnemyMovement : MonoBehaviour
         {
             rb.linearVelocityX += 1;
         }
+        rb.linearVelocityY -= 0.1f;
     }
-    private void OnCollision2DEnter(Collision2D collision)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("Enemy has collided with something");
+        Debug.Log("enemy has collided with something");
         if (collision.gameObject.CompareTag("Bullet"))
         {
+            Debug.Log("enemy has collided with a bullet");
             Destroy(gameObject);
         }
-
     }
 }
