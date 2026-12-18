@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="Bank" id="{cce3c563-6ee1-4cc3-a692-e755eee3eda0}">
+		<property name="name">
+			<value>finalexam</value>
+		</property>
+		<relationship name="folder">
+			<destination>{96605273-c97f-44cc-821a-8d92015e47fa}</destination>
+		</relationship>
+	</object>
+</objects>

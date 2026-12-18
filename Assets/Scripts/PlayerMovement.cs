@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +9,9 @@ public class PlayerMovement : MonoBehaviour
     public float jumpForce;
     private float move;
     Rigidbody2D rb;
-
+    public GameManager manager;
+    public GameObject bulletPrefab;
+    public GameObject shootLocation;
     private void Awake()
     {
         actions = new InputSystem_Actions();
@@ -25,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
         actions.Player.Move.performed += Movement;
         actions.Player.Move.canceled += Movement;
         actions.Player.Jump.performed += Jumping;
+        actions.Player.Attack.performed += Attacking;
     }
 
     private void OnDisable()
@@ -40,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
         move = ctx.ReadValue<Vector2>().x;
     }
 
+
     private void Jumping(InputAction.CallbackContext ctx)
     {
         if (ctx.performed)
@@ -48,6 +53,14 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void Attacking(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed)
+        {
+            Debug.Log("Shot fired");
+            Instantiate(bulletPrefab, shootLocation.transform);
+        }
+    }
     private void FixedUpdate()
     {
         rb.linearVelocityX = move * speed;
@@ -57,7 +70,13 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("the player has collided with something");
         if (collision.gameObject.CompareTag("Enemy")){
             Debug.Log("Player has collided with enemy");
-            Destroy(gameObject);
+            UpdateTheGameManager();
         }
     }
+    public void UpdateTheGameManager()
+    {
+        manager.gameOver();
+    }
+
+
 }

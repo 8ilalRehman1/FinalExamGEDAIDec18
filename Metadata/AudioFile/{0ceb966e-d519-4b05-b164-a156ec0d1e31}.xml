@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="AudioFile" id="{0ceb966e-d519-4b05-b164-a156ec0d1e31}">
+		<property name="assetPath">
+			<value>RockNroll.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>119.40000000000001</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{5e84e927-61b7-4872-a3a5-43e21f899ccc}</destination>
+		</relationship>
+	</object>
+</objects>
